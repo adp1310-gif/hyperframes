@@ -34,6 +34,11 @@ export type AudioVoiceType = "public" | "private";
 
 export type AvatarAPIServiceTier = "default" | "fast";
 
+export interface AvatarError {
+  code: string;
+  message: string;
+}
+
 export type AvatarFit = "contain" | "cover";
 
 export interface AvatarIIIEngineConfig {
@@ -43,6 +48,28 @@ export interface AvatarIIIEngineConfig {
 export interface AvatarIVEngineConfig {
   type: "avatar_iv";
 }
+
+export interface AvatarLookItem {
+  id: string;
+  name: string;
+  avatar_type: AvatarLookType;
+  group_id?: string | null;
+  preview_image_url?: string | null;
+  preview_video_url?: string | null;
+  gender?: string | null;
+  tags?: Array<string>;
+  default_voice_id?: string | null;
+  supported_api_engines?: Array<string>;
+  image_width?: number | null;
+  image_height?: number | null;
+  preferred_orientation?: "portrait" | "landscape" | "square" | null;
+  status?: AvatarStatus | null;
+  error?: AvatarError | null;
+}
+
+export type AvatarLookType = "studio_avatar" | "digital_twin" | "photo_avatar";
+
+export type AvatarStatus = "processing" | "pending_consent" | "failed" | "completed";
 
 export interface AvatarVEngineConfig {
   type: "avatar_v";
